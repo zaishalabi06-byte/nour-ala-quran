@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>نورٌ على نورٍ | القرآن الكريم والأدعية ومواعيد الصلاة</title>
+
+  <!-- Google Fonts: Cairo & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#071017',
+              900: '#0C1A24',
+              800: '#122634',
+              700: '#1B3648',
+            },
+            gold: {
+              500: '#D4AF37',
+              400: '#E5C65C',
+              600: '#B59224',
+            },
+            ivory: '#F5F1E6',
+            muted: '#9FB1BD',
+          },
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            quran: ['Amiri', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-deep: #071017;
+      --bg-main: #0C1A24;
+      --bg-card: #122634;
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --ivory: #F5F1E6;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top center, #142B3B 0%, #071017 65%);
+      color: var(--ivory);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Islamic geometric pattern overlay */
+    .islamic-pattern {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    /* Custom Scrollbar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(18, 38, 52, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .glass-nav {
+      background: rgba(7, 16, 23, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    /* Dynamic Island Animation */
+    .dynamic-island {
+      transition: all 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(212, 175, 55, 0.28);
+    }
+
+    /* Radial Pie Menu */
+    .pie-backdrop {
+      transition: opacity 0.22s ease;
+    }
+    .pie-btn {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(212, 175, 55, 0.45);
+    }
+
+    /* Floating Tasbeeh Bubble */
+    #floatingTasbeeh {
+      touch-action: none;
+      user-select: none;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 20px rgba(212, 175, 55, 0.3);
+      transition: transform 0.12s ease;
+    }
+    #floatingTasbeeh:active {
+      transform: scale(0.92);
+    }
+
+    /* Pulse indicator */
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.25); }
+    }
+    .animate-soft-pulse {
+      animation: softPulse 2s ease-in-out infinite;
+    }
+
+    /* Toast notification */
+    @keyframes slideDownFade {
+      0% { opacity: 0; transform: translate(-50%, -20px); }
+      100% { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-enter {
+      animation: slideDownFade 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Desktop Phone Frame */
+    @media (min-width: 640px) {
+      .app-shell {
+        max-width: 440px;
+        height: 92vh;
+        max-height: 900px;
+        margin: 4vh auto;
+        border-radius: 42px;
+        border: 8px solid #132533;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(212, 175, 55, 0.25);
+        overflow: hidden;
+      }
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center sm:p-2">
+
+  <!-- Main Mobile-First App Shell -->
+  <div id="appShell" class="app-shell islamic-pattern relative w-full min-h-screen sm:min-h-0 bg-navy-900 flex flex-col">
+
+    <!-- Toast / In-App Notification Banner -->
+    <div id="toastContainer" class="fixed sm:absolute top-16 left-1/2 -translate-x-1/2 z-[120] w-[92%] max-w-[390px] pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- Dynamic Island (الجزيرة التفاعلية) -->
+    <div class="sticky top-0 z-50 pt-3 pb-2 px-4 flex justify-center bg-gradient-to-b from-navy-950/90 via-navy-950/50 to-transparent">
+      <div id="dynamicIsland" onclick="toggleIsland()" class="dynamic-island cursor-pointer bg-navy-950/95 text-ivory rounded-full px-4 py-2 min-w-[230px] max-w-full">
+        <!-- Collapsed Row -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold-500 animate-soft-pulse"></span>
+            <span id="islandPrayerText" class="text-xs font-semibold text-ivory whitespace-nowrap">المغرب بعد --:--:--</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="islandAudioDot" class="hidden w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="islandTasbeehBadge" class="text-[11px] font-bold text-gold-500 bg-gold-500/15 px-2 py-0.5 rounded-full">0</span>
+          </div>
+        </div>
+
+        <!-- Expanded Content -->
+        <div id="islandExpanded" class="hidden mt-3 pt-3 border-t border-gold-500/20">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="text-right min-w-0">
+              <p class="text-[10px] text-muted">الجزيرة التفاعلية</p>
+              <p id="islandAudioTitle" class="text-xs font-bold text-gold-400 truncate">لا توجد تلاوة قيد التشغيل</p>
+            </div>
+            <button onclick="event.stopPropagation(); toggleAudioPlay()" class="w-9 h-9 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center shrink-0 active:scale-95 transition">
+              <svg id="islandPlayIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-navy-800/80 rounded-2xl px-3 py-2">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-muted">تسبيح سريع:</span>
+              <span id="islandTasbeehCount" class="text-sm font-bold text-gold-500">0</span>
+            </div>
+            <button onclick="event.stopPropagation(); incrementTasbeeh()" class="bg-gold-500/20 hover:bg-gold-500/30 text-gold-400 border border-gold-500/40 text-xs font-bold px-3 py-1 rounded-full active:scale-95 transition">
+              +1 سبّح
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrollable Main Content -->
+    <main id="mainContent" class="flex-1 overflow-y-auto no-scrollbar px-4 pb-32 pt-1">
+
+      <!-- ============ TAB 1: HOME ============ -->
+      <section id="tab-home" class="tab-section space-y-5">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between pt-1">
+          <div class="flex items-center gap-3">
+            <!-- Inline SVG Logo: Noor Ala Noor -->
+            <div class="w-12 h-12 rounded-2xl bg-navy-950 border border-gold-500/40 flex items-center justify-center shadow-lg shrink-0">
+              <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none">
+                <path d="M32 6C28 14 14 18 14 32V46H50V32C50 18 36 14 32 6Z" stroke="#D4AF37" stroke-width="2.2" fill="rgba(212,175,55,0.08)"/>
+                <path d="M32 16C29 22 25 27 20 34H44C39 27 35 22 32 16Z" fill="url(#lightGlow)" opacity="0.7"/>
+                <path d="M16 44C21 41 27 42 32 46C37 42 43 41 48 44" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M18 48C23 45 28 46 32 50C36 46 41 45 46 48" stroke="#E5C65C" stroke-width="1.8" stroke-linecap="round"/>
+                <defs>
+                  <linearGradient id="lightGlow" x1="32" y1="16" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#E5C65C" stop-opacity="0.9"/>
+                    <stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-2xl font-extrabold text-gold-500 leading-tight">نورٌ على نورٍ</h1>
+              <p class="text-[11px] text-muted">القرآن الكريم • الأدعية • مواعيد الصلاة</p>
+            </div>
+          </div>
+          <button onclick="showToast('مرحبًا بك في نورٌ على نورٍ', 'تطبيقك اليومي للقرآن والذكر والصلاة', 'gold')" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-gold-400 active:scale-95 transition" title="معلومات">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Prayer Times & Live Countdown Card -->
+        <div class="glass-card rounded-3xl p-5 shadow-xl relative overflow-hidden">
+          <div class="absolute -left-8 -top-8 w-28 h-28 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <p class="text-xs text-muted">الصلاة القادمة • <span id="hijriDateLabel" class="text-gold-400/90">اليوم</span></p>
+              <h2 id="nextPrayerName" class="text-3xl font-extrabold text-ivory mt-1">المغرب</h2>
+            </div>
+            <div class="text-left bg-gold-500/15 border border-gold-500/35 rounded-2xl px-3.5 py-2">
+              <p class="text-[10px] text-gold-400/90 mb-0.5">الوقت المتبقي</p>
+              <p id="nextPrayerCountdown" class="text-lg font-extrabold text-gold-500 tracking-wider font-mono">--:--:--</p>
+            </div>
+          </div>
+
+          <div id="prayerTimesGrid" class="grid grid-cols-5 gap-1.5 pt-3 border-t border-white/10">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Bookmark Resume Card -->
+        <div id="bookmarkCard" class="hidden glass-card rounded-2xl p-4 flex items-center justify-between gap-3 border-gold-500/35">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gold-500/20 text-gold-500 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M5 4a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 20V4z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] text-gold-400">آخر موضع قراءة محفوظ</p>
+              <p id="bookmarkTitle" class="text-sm font-bold text-ivory truncate">سورة الكهف</p>
+            </div>
+          </div>
+          <button onclick="openBookmarkedItem()" class="bg-gold-500 text-navy-950 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0 active:scale-95 transition">
+            متابعة
+          </button>
+        </div>
+
+        <!-- Quick Tasbeeh Widget -->
+        <div class="glass-card rounded-3xl p-4 flex items-center justify-between gap-4">
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-gold-500">المسبحة السريعة</p>
+            <p id="homeDhikrText" class="text-xs text-ivory/90 mt-0.5 truncate">سبحان الله وبحمده</p>
+            <button onclick="switchTab('tasbeeh')" class="text-[11px] text-muted underline mt-1.5 hover:text-gold-400 transition">
+              فتح المسبحة والفقاعة العائمة
+            </button>
+          </div>
+          <button onclick="incrementTasbeeh()" class="w-16 h-16 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 font-extrabold text-xl shadow-lg flex items-center justify-center shrink-0 active:scale-90 transition">
+            <span id="homeTasbeehCount">0</span>
+          </button>
+        </div>
+
+        <!-- Quick Access List -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-ivory">وصول سريع</h3>
+            <span class="text-[11px] text-muted">اضغط مطولًا أو على ⋮ للقائمة الدائرية</span>
+          </div>
+          <div id="homeQuickList" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 2: QURAN ============ -->
+      <section id="tab-quran" class="tab-section hidden space-y-4">
+        <div class="pt-1 flex items-center justify-between">
+          <div>
+            <h2 class="text-2xl font-extrabold text-gold-500">القرآن الكريم</h2>
+            <p class="text-xs text-muted">تصفح السور واستمع بتلاوة عذبة</p>
+          </div>
+          <span class="text-[11px] bg-gold-500/15 text-gold-400 px-3 py-1 rounded-full border border-gold-500/30">
+            114 سورة
+          </span>
+        </div>
+
+        <!-- Search Box -->
+        <div class="relative">
+          <input id="quranSearch" type="text" oninput="filterSurahs()" placeholder="ابحث باسم السورة أو رقمها..." class="w-full bg-navy-800/90 border border-gold-500/25 rounded-2xl py-3 pr-11 pl-4 text-sm text-ivory placeholder-muted focus:outline-none focus:border-gold-500 transition" />
+          <svg class="w-5 h-5 text-gold-500/70 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+        </div>
+
+        <!-- Surah Reader Modal View (Inline) -->
+        <div id="surahReaderBox" class="hidden glass-card rounded-3xl p-5 space-y-4 border-gold-500/40">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <div>
+              <h3 id="readerSurahName" class="text-xl font-bold text-gold-500">سورة</h3>
+              <p id="readerSurahMeta" class="text-[11px] text-muted">مكية • عدد الآيات</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="playCurrentReaderSurah()" class="w-9 h-9 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center active:scale-95 transition" title="تشغيل التلاوة">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              <button onclick="closeSurahReader()" class="w-9 h-9 rounded-full bg-navy-800 text-ivory border border-white/15 flex items-center justify-center active:scale-95 transition" title="إغلاق">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-muted">
+            <span>حجم الخط:</span>
+            <div class="flex items-center gap-2">
+              <button onclick="changeQuranFontSize(-2)" class="px-2.5 py-1 rounded-lg bg-navy-800 text-ivory border border-white/10">-</button>
+              <button onclick="changeQuranFontSize(2)" class="px-2.5 py-1 rounded-lg bg-navy-800 text-ivory border border-white/10">+</button>
+            </div>
+          </div>
+          <div id="readerAyahs" class="font-quran text-ivory text-right leading-[2.3] max-h-[380px] overflow-y-auto no-scrollbar pl-1" style="font-size: 22px;">
+            جاري تحميل الآيات...
+          </div>
+        </div>
+
+        <!-- Surahs ListView -->
+        <div id="surahList" class="space-y-2.5">
+          <div class="text-center py-8 text-muted text-sm">جاري تحميل قائمة السور...</div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 3: DUAS & ADHKAR ============ -->
+      <section id="tab-duas" class="tab-section hidden space-y-4">
+        <div class="pt-1">
+          <h2 class="text-2xl font-extrabold text-gold-500">الأدعية والأذكار</h2>
+          <p class="text-xs text-muted">أذكار يومية وأدعية جامعة مع عداد تكرار</p>
+        </div>
+
+        <!-- Category Chips -->
+        <div id="duaCategories" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Duas ListView -->
+        <div id="duaList" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ============ TAB 4: TASBEEH ============ -->
+      <section id="tab-tasbeeh" class="tab-section hidden space-y-5">
+        <div class="pt-1 flex items-center justify-between">
+          <div>
+            <h2 class="text-2xl font-extrabold text-gold-500">المسبحة الإلكترونية</h2>
+            <p class="text-xs text-muted">تُحفظ تلقائيًا مع دعم الفقاعة العائمة</p>
+          </div>
+          <button onclick="toggleFloatingBubble()" id="toggleBubbleBtn" class="text-xs font-bold px-3.5 py-2 rounded-full bg-gold-500/20 text-gold-400 border border-gold-500/40 active:scale-95 transition">
+            تفعيل الفقاعة
+          </button>
+        </div>
+
+        <!-- Dhikr Selector -->
+        <div id="dhikrSelector" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Main Counter Ring -->
+        <div class="glass-card rounded-3xl p-8 flex flex-col items-center justify-center text-center space-y-5">
+          <p id="activeDhikrLabel" class="font-quran text-2xl text-gold-400">سبحان الله وبحمده</p>
+          
+          <button onclick="incrementTasbeeh()" class="w-48 h-48 rounded-full bg-gradient-to-br from-navy-800 to-navy-950 border-4 border-gold-500/70 shadow-2xl flex flex-col items-center justify-center active:scale-95 transition relative">
+            <span class="text-xs text-muted mb-1">اضغط للتسبيح</span>
+            <span id="mainTasbeehCount" class="text-6xl font-extrabold text-gold-500 font-mono">0</span>
+            <span class="text-[11px] text-ivory/70 mt-2">الإجمالي الكلي: <b id="totalTasbeehCount" class="text-gold-400">0</b></span>
+          </button>
+
+          <div class="flex items-center gap-3 w-full">
+            <button onclick="resetCurrentTasbeeh()" class="flex-1 py-2.5 rounded-2xl bg-navy-800 border border-white/10 text-xs font-bold text-ivory active:scale-95 transition">
+              تصفير الحالي
+            </button>
+            <button onclick="toggleFloatingBubble()" class="flex-1 py-2.5 rounded-2xl bg-gold-500/15 border border-gold-500/35 text-xs font-bold text-gold-400 active:scale-95 transition">
+              إظهار/إخفاء الفقاعة
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 5: SETTINGS & NOTIFICATIONS ============ -->
+      <section id="tab-settings" class="tab-section hidden space-y-4">
+        <div class="pt-1">
+          <h2 class="text-2xl font-extrabold text-gold-500">الإعدادات والإشعارات</h2>
+          <p class="text-xs text-muted">تحكم بالتنبيهات والمفضلة والبيانات المحفوظة</p>
+        </div>
+
+        <!-- Notification Toggles -->
+        <div class="glass-card rounded-3xl p-4 space-y-4">
+          <h3 class="text-sm font-bold text-gold-400 border-b border-white/10 pb-2">التنبيهات الذكية</h3>
+
+          <label class="flex items-center justify-between cursor-pointer">
+            <div>
+              <p class="text-sm font-semibold text-ivory">تنبيهات مواعيد الصلاة</p>
+              <p class="text-[11px] text-muted">إشعار قبل الأذان بـ 10 دقائق</p>
+            </div>
+            <input type="checkbox" id="notifPrayer" onchange="saveSettings()" class="w-5 h-5 accent-gold-500 cursor-pointer" checked />
+          </label>
+
+          <label class="flex items-center justify-between cursor-pointer">
+            <div>
+              <p class="text-sm font-semibold text-ivory">تذكير أذكار الصباح والمساء</p>
+              <p class="text-[11px] text-muted">تنبيه يومي لطيف للمحافظة على الورد</p>
+            </div>
+            <input type="checkbox" id="notifAdhkar" onchange="saveSettings()" class="w-5 h-5 accent-gold-500 cursor-pointer" checked />
+          </label>
+
+          <button onclick="testNotification()" class="w-full py-2.5 rounded-2xl bg-gold-500 text-navy-950 text-xs font-extrabold active:scale-95 transition">
+            اختبار إشعار فوري الآن
+          </button>
+        </div>
+
+        <!-- Favorites List -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-white/10 pb-2">
+            <h3 class="text-sm font-bold text-gold-400">المفضلة المحفوظة</h3>
+            <span id="favCountBadge" class="text-[11px] text-muted">0 عنصر</span>
+          </div>
+          <div id="favoritesList" class="space-y-2 text-xs text-muted">
+            لا توجد عناصر مضافة للمفضلة بعد.
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Persistent Audio Player Bar (appears when audio is active) -->
+    <div id="miniAudioPlayer" class="hidden absolute bottom-[74px] left-3 right-3 z-40 glass-card rounded-2xl px-3.5 py-2.5 border-gold-500/40 shadow-2xl flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button onclick="toggleAudioPlay()" class="w-9 h-9 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center shrink-0 active:scale-95 transition">
+          <svg id="miniPlayIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <div class="min-w-0">
+          <p id="miniAudioTitle" class="text-xs font-bold text-ivory truncate">سورة الفاتحة</p>
+          <p class="text-[10px] text-gold-400">مشاري العفاسي</p>
+        </div>
+      </div>
+      <button onclick="stopAudio()" class="text-muted hover:text-ivory p-1.5 active:scale-95 transition" title="إغلاق المشغل">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="glass-nav absolute bottom-0 left-0 right-0 z-40 h-[68px] px-2 flex items-center justify-around">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-1 text-gold-500 transition">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3l9 8h-3v10h-5v-6h-2v6H6V11H3l9-8z"/></svg>
+        <span class="text-[10px] font-bold">الرئيسية</span>
+      </button>
+      <button onclick="switchTab('quran')" data-tab="quran" class="nav-btn flex flex-col items-center gap-1 text-muted transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="text-[10px] font-semibold">القرآن</span>
+      </button>
+      <button onclick="switchTab('duas')" data-tab="duas" class="nav-btn flex flex-col items-center gap-1 text-muted transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        <span class="text-[10px] font-semibold">الأدعية</span>
+      </button>
+      <button onclick="switchTab('tasbeeh')" data-tab="tasbeeh" class="nav-btn flex flex-col items-center gap-1 text-muted transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+        <span class="text-[10px] font-semibold">المسبحة</span>
+      </button>
+      <button onclick="switchTab('settings')" data-tab="settings" class="nav-btn flex flex-col items-center gap-1 text-muted transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="text-[10px] font-semibold">الإعدادات</span>
+      </button>
+    </nav>
+
+    <!-- Draggable Floating Tasbeeh Bubble -->
+    <div id="floatingTasbeeh" class="hidden fixed sm:absolute bottom-28 left-5 z-[90] w-14 h-14 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 font-extrabold flex flex-col items-center justify-center cursor-pointer">
+      <span id="bubbleCount" class="text-base leading-none font-mono">0</span>
+      <span class="text-[8px] font-bold">تسبيح</span>
+    </div>
+
+    <!-- Radial Pie Menu Overlay (Inspired by pie_menu 4.0.0) -->
+    <div id="pieMenuOverlay" onclick="closePieMenu()" class="hidden fixed inset-0 z-[110] bg-navy-950/60 backdrop-blur-[2px] pie-backdrop">
+      <div id="pieCenterLabel" class="absolute w-14 h-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-navy-900 border-2 border-gold-500 text-gold-400 flex items-center justify-center text-[10px] font-bold text-center px-1 shadow-2xl">
+        إجراءات
+      </div>
+      <!-- Action buttons positioned radially via JS -->
+      <div id="pieButtonsContainer"></div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="quranAudio" preload="none"></audio>
+  </div>
+
+  <script>
+    /* ============================================================
+     * STATE & DATA
+     * ============================================================ */
+    const STORAGE_KEYS = {
+      tasbeeh: 'noor_tasbeeh_count',
+      totalTasbeeh: 'noor_total_tasbeeh',
+      bookmark: 'noor_bookmark',
+      favorites: 'noor_favorites',
+      settings: 'noor_settings',
+      bubble: 'noor_bubble_enabled',
+    };
+
+    const PRAYER_SCHEDULE = [
+      { name: 'الفجر', hour: 5, minute: 14, display: '05:14 ص' },
+      { name: 'الظهر', hour: 12, minute: 0, display: '12:00 م' },
+      { name: 'العصر', hour: 14, minute: 45, display: '02:45 م' },
+      { name: 'المغرب', hour: 17, minute: 5, display: '05:05 م' },
+      { name: 'العشاء', hour: 18, minute: 28, display: '06:28 م' },
+    ];
+
+    const DHIKR_LIST = [
+      'سبحان الله وبحمده',
+      'أستغفر الله العظيم',
+      'الحمد لله رب العالمين',
+      'لا إله إلا الله',
+      'الله أكبر',
+      'اللهم صلِّ وسلم على نبينا محمد',
+    ];
+
+    const DUA_DATA = [
+      { id: 'd1', category: 'أذكار الصباح والمساء', title: 'سيد الاستغفار', text: 'اللَّهُمَّ أَنْتَ رَبِّي لا إِلَهَ إِلا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَن
